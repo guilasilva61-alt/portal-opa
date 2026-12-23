@@ -1,0 +1,14 @@
+{
+  "name": "Portal OPA",
+  "short_name": "Portal OPA",
+  "description": "Portal de gestão do OPA Frigorífico & Hortifruti",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/favicon.png", "sizes": "any", "type": "image/png" }
+  ]
+}

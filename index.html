@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal OPA</title>
+  <meta name="theme-color" content="#141414">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Portal OPA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/entrar.css">
+  <link rel="stylesheet" href="css/encartes.css">
+  <link rel="stylesheet" href="css/fechamento.css">
+  <link rel="stylesheet" href="css/gerencial.css">
+  <script>try { if (localStorage.getItem("opa_lateral") === "recolhida") document.documentElement.classList.add("lateral-recolhida"); } catch (e) {}</script>
+  <!-- leitura das planilhas .xlsx do Siscomsoft -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+</head>
+<body class="sem-lateral">
+  <div id="raiz"><div class="carregando-tela">Carregando o Portal OPA…</div></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
