@@ -1,6 +1,6 @@
 // Portal OPA — guarda os arquivos do programa no aparelho (abre rápido e funciona com internet fraca).
 // MUDOU ALGUM ARQUIVO? Aumente a VERSAO abaixo e publique de novo — é assim que todos recebem a atualização.
-const VERSAO = "2026-12-23.4";
+const VERSAO = "2026-12-23.5";
 const CACHE = "portal-opa-" + VERSAO;
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest",
