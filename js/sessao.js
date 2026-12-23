@@ -29,6 +29,22 @@ export const podeEditar = () => !!usuario && ["ADMIN", "GESTOR"].includes(usuari
 /** CPF, celular e endereço (LGPD): só ADMIN e quem tem Funcionários ou Folha. As regras do Firestore garantem o mesmo. */
 export const veDadosPessoais = () => eAdmin() || temModulo("funcionarios") || temModulo("folha");
 
+// ---- usuário sem e-mail (como no portal antigo: "stefany"): por baixo vira stefany@opa.invalid.
+// ".invalid" é um domínio reservado que nunca recebe e-mail, então ninguém consegue "recuperar a senha" dessas contas.
+export const DOMINIO_LOGIN = "@opa.invalid";
+export const eLogin = (email) => (email || "").toLowerCase().endsWith(DOMINIO_LOGIN);
+export const mostrarAcesso = (email) => (eLogin(email) ? email.slice(0, -DOMINIO_LOGIN.length) : email || "");
+/** "stefany" → "stefany@opa.invalid"; e-mail continua e-mail. */
+export function paraEmailAuth(x) {
+  x = (x || "").trim().toLowerCase();
+  if (x.includes("@")) {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)) throw new Error("E-mail inválido.");
+    return x;
+  }
+  if (!/^[a-z0-9][a-z0-9._-]{1,29}$/.test(x)) throw new Error("Usuário inválido: use só letras sem acento, números, ponto ou traço (ex.: stefany).");
+  return x + DOMINIO_LOGIN;
+}
+
 const traduz = (e) => {
   const c = e && e.code || "";
   if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return "E-mail ou senha incorretos.";
@@ -40,6 +56,7 @@ const traduz = (e) => {
 };
 
 async function carregarPerfil(uid, email) {
+  email = mostrarAcesso(email);
   const u = await banco.obter("usuarios", uid);
   if (!u) return { uid, email, semCadastro: true };
   return { uid, email, ...u };
@@ -59,7 +76,7 @@ export async function iniciarSessao(cb) {
   mAuth.onAuthStateChanged(auth, async (u) => {
     try {
       if (!u) usuario = null;
-      else if (!u.emailVerified) usuario = { uid: u.uid, email: u.email, naoVerificado: true };
+      else if (!u.emailVerified && !eLogin(u.email)) usuario = { uid: u.uid, email: u.email, naoVerificado: true };
       else {
         usuario = await carregarPerfil(u.uid, u.email);
         if (usuario.semCadastro) await concluirPrimeiroAdmin(u);
@@ -109,7 +126,7 @@ export async function temDono() {
 }
 
 export async function entrar(email, senha) {
-  email = (email || "").trim().toLowerCase();
+  email = paraEmailAuth(email);
   if (modoLocal()) {
     const conta = await banco.obter("contas_locais", sha1(email));
     if (!conta || conta.senha !== sha1(email + "|" + senha)) throw new Error("E-mail ou senha incorretos.");
@@ -126,8 +143,7 @@ export async function sair() {
 }
 
 async function criarConta(email, senha, { naSessao = false } = {}) {
-  email = (email || "").trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("E-mail inválido.");
+  email = paraEmailAuth(email);
   if ((senha || "").length < SENHA_MINIMA) throw new Error(`A senha precisa ter pelo menos ${SENHA_MINIMA} caracteres.`);
   if (modoLocal()) {
     if (await banco.obter("contas_locais", sha1(email))) throw new Error("Já existe uma conta com este e-mail.");
@@ -172,7 +188,7 @@ export async function criarUsuario({ nome, email, senha, perfil, modulos }) {
   if (!nome) throw new Error("Informe o nome.");
   if (!PERFIS.includes(perfil)) throw new Error("Escolha o perfil.");
   const uid = await criarConta(email, senha);
-  await banco.gravar("usuarios", uid, { nome, email: email.trim().toLowerCase(), perfil,
+  await banco.gravar("usuarios", uid, { nome, email: mostrarAcesso(paraEmailAuth(email)), perfil,
     modulos: perfil === "ADMIN" ? MODULOS : modulos.filter((m) => MODULOS.includes(m)), ativo: true,
     criado_em: agora(), criado_por: usuario.email || usuario.nome });
   await auditar("usuarios", uid, "criar", { nome, email, perfil });
@@ -196,6 +212,7 @@ export async function trocarMinhaSenha(atual, nova) {
 
 export async function enviarRedefinicao(email) {
   if (modoLocal()) throw new Error("No modo de teste não há e-mail: peça ao ADMIN.");
+  if (!(email || "").includes("@")) throw new Error("Quem entra com nome de usuário (sem e-mail) não recebe link: peça ao administrador um acesso novo.");
   try { await mAuth.sendPasswordResetEmail(auth, (email || "").trim()); } catch (e) { throw new Error(traduz(e)); }
 }
 

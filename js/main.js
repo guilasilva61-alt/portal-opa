@@ -146,9 +146,9 @@ async function mostrarEntrar(msg = "", tipo = "erro") {
           <button class="entrar" type="submit">Criar o administrador</button>
         </form>`) : cru(html`
         <form class="form" id="f-entrar">
-          <div><h1>Bem-vindo <span>de volta</span></h1><p class="sub">Entre com o seu e-mail e senha do Portal OPA.</p></div>
+          <div><h1>Bem-vindo <span>de volta</span></h1><p class="sub">Entre com o seu e-mail (ou usuário) e senha do Portal OPA.</p></div>
           ${msg ? cru(html`<div class="msg ${tipo}" role="alert">${msg}</div>`) : ""}
-          <label class="campo">E-mail<span class="entrada"><input name="email" type="email" value="${lembrado}" required autocomplete="username" spellcheck="false"></span></label>
+          <label class="campo">E-mail ou usuário<span class="entrada"><input name="email" type="text" autocapitalize="none" value="${lembrado}" required autocomplete="username" spellcheck="false"></span></label>
           <label class="campo">Senha<span class="entrada"><input name="senha" type="password" required autocomplete="current-password"></span></label>
           <button class="entrar" type="submit">Entrar</button>
           <p class="rodape">Esqueceu a senha? <a href="#" id="esqueci">Receber link por e-mail</a> ou peça ao administrador.</p>
