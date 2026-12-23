@@ -35,7 +35,8 @@ rota("admin/usuarios", "Administração", "admin", async (tela) => {
       <h2>Novo usuário</h2>
       <form id="novo" class="cartao" style="max-width:640px">
         <label>Nome <input class="campo-texto" name="nome" required maxlength="60"></label>
-        <label>E-mail <input class="campo-texto" name="email" type="email" required></label>
+        <label>E-mail ou usuário <input class="campo-texto" name="email" type="text" required autocapitalize="none" spellcheck="false" placeholder="ex.: stefany@gmail.com ou só stefany"></label>
+        <p class="nota">Sem e-mail? Digite só um nome de usuário (como no portal antigo, ex.: <b>stefany</b>). A pessoa entra com esse nome; ela não recebe e-mail, então se esquecer a senha é preciso criar um acesso novo.</p>
         <label>Senha inicial (mínimo ${sessao.SENHA_MINIMA}) <input class="campo-texto" name="senha" type="text" required minlength="${sessao.SENHA_MINIMA}" autocomplete="off"></label>
         <label>Perfil <select name="perfil">${PERFIS.map((p) => cru(html`<option value="${p}" ${cru(p === "CONSULTA" ? "selected" : "")}>${sessao.ROTULO_PERFIL[p]} — ${DESCRICAO_PERFIL[p]}</option>`))}</select></label>
         <fieldset><legend>Módulos</legend><div class="mods">${caixasModulos("modulos", MODULOS_PADRAO_DO_PERFIL.CONSULTA)}</div></fieldset>
@@ -51,7 +52,7 @@ rota("admin/usuarios", "Administração", "admin", async (tela) => {
     f.onsubmit = (e) => { e.preventDefault(); acao(f.querySelector("button"), async () => {
       const d = Object.fromEntries(new FormData(f));
       await sessao.criarUsuario({ ...d, modulos: $$("[name=modulos]:checked", f).map((c) => c.value) });
-      avisar(`Usuário ${d.nome} criado. Passe a ele o e-mail ${d.email} e a senha inicial.`);
+      avisar(`Usuário ${d.nome} criado. Passe a ele o acesso “${d.email.trim().toLowerCase()}” e a senha inicial.`);
       await desenhar();
     }); };
     $$("tr[data-uid]", tela).forEach((tr) => {
