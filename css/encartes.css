@@ -1,0 +1,96 @@
+/* Encartes Rápidos — telas do módulo (o encarte em si é desenhado no navegador, js/encartes/render.js) */
+@font-face { font-family: "Bangers"; src: url("fontes/Bangers-Regular.ttf") format("truetype"); font-display: swap; }
+.enc-modo-impressao * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.enc-nova { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 12px 0; }
+.enc-nova input { padding: 7px 10px; border: 1px solid var(--borda); border-radius: 8px; min-width: 280px; }
+.enc-acoes { white-space: nowrap; }
+.enc-resumo { font-size: .8rem; max-width: 600px; }
+
+.enc-barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 12px; }
+.enc-barra .enc-espaco { flex: 1; }
+.enc-nome input { font-size: 1.15rem; font-weight: 700; padding: 6px 10px; border: 1px solid var(--borda); border-radius: 8px;
+  min-width: 260px; margin-left: 6px; }
+
+.enc-editor { display: grid; grid-template-columns: minmax(280px, 460px) 1fr; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .enc-editor { grid-template-columns: 1fr; } }
+.enc-form { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 14px 18px; display: flex;
+  flex-direction: column; gap: 8px; }
+.enc-form h2 { margin: 0 0 4px; }
+.enc-form.editando { border: 2px solid var(--laranja); }
+.enc-form label { display: flex; flex-direction: column; font-size: .88rem; color: #444; gap: 3px; }
+.enc-form input, .enc-form select, .enc-painel textarea, .enc-painel input[type=search] {
+  font-size: 1.05rem; padding: 7px 10px; border: 1px solid var(--borda); border-radius: 8px; font-family: inherit; }
+.enc-form input[name=l1], .enc-form input[name=l2], .enc-form input[name=d1], .enc-form input[name=d2] { text-transform: uppercase; }
+.enc-form input[name=l2] { font-weight: 700; }
+.enc-preco { font-size: 1.3rem !important; font-weight: 700; color: #c00; }
+.enc-preco.invalido { border-color: #c00; background: #fff3f3; }
+.enc-erro { color: #b00020; font-size: .85rem; }
+.enc-linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.enc-botoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+
+.enc-previa-caixa { position: sticky; top: 10px; text-align: center; }
+.enc-previa-caixa img { width: 340px; max-width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.25); background: #ffe402; }
+
+.enc-painel { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 16px; margin: 16px 0; }
+.enc-painel summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+.enc-painel textarea { width: 100%; font-family: Consolas, monospace; font-size: .95rem; }
+.enc-painel input[type=search] { width: 100%; max-width: 420px; margin: 8px 0; }
+.wpp-avisos { margin: 8px 0; }
+.wpp-tabela td { vertical-align: middle; }
+.wpp-tabela input { width: 100%; min-width: 70px; padding: 4px 6px; border: 1px solid var(--borda); border-radius: 6px;
+  text-transform: uppercase; font-size: .9rem; }
+.wpp-tabela img { width: 60px; height: 90px; display: block; }
+.wpp-origem { font-size: .78rem; color: #777; }
+
+.enc-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.enc-item { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 8px; display: flex; flex-direction: column;
+  gap: 6px; align-items: center; }
+.enc-item.editando { outline: 3px solid var(--laranja); }
+.enc-item img { width: 150px; height: 225px; border-radius: 4px; background: #ffe402; }
+.enc-item .enc-item-txt { font-size: .82rem; text-align: center; line-height: 1.25; }
+.enc-item .enc-item-botoes { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.enc-item .enc-item-botoes button { padding: 4px 8px; font-size: .8rem; }
+.enc-item label { font-size: .85rem; }
+.enc-item input[type=number] { width: 64px; padding: 3px 6px; border: 1px solid var(--borda); border-radius: 6px; }
+
+.enc-usados { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 8px 0; }
+.enc-usado { display: grid; grid-template-columns: 54px 1fr; grid-template-rows: auto auto; gap: 4px 10px; align-items: center;
+  background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 6px 8px; font-size: .85rem; }
+.enc-usado-botoes { display: flex; gap: 4px; flex-wrap: wrap; }
+.enc-apagar { color: #b00020; }
+.enc-usado img { width: 54px; height: 81px; grid-row: span 2; border-radius: 3px; }
+
+.enc-imprimir { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 18px 0; }
+.enc-imprimir span { font-weight: 700; }
+
+/* tela de impressão: folhas em tamanho de tela, com sombra */
+.enc-folhas { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 14px 0; }
+.enc-folha { background: #fff; box-shadow: 0 3px 16px rgba(0,0,0,.25); display: block; position: relative; overflow: hidden; }
+.enc-folha.retrato { width: min(700px, 100%); aspect-ratio: 210 / 297; }
+.enc-folha.paisagem { width: min(990px, 100%); aspect-ratio: 297 / 210; }
+
+/* encarte grande: as folhas montadas como quebra-cabeça na tela (na impressão, uma folha por página) */
+.enc-montagem-titulo { margin: 10px 0 0; }
+.enc-montagem { display: grid; gap: 3px; justify-content: center; }
+.enc-montagem .enc-folha.retrato { width: min(340px, 44vw); }
+.enc-montagem .enc-folha.paisagem { width: min(620px, 92vw); }
+.enc-parte { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.72); color: #fff; font-weight: 700;
+  font-size: 1.1rem; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center;
+  justify-content: center; }
+
+/* impressão dos encartes: só as folhas, sem menu, topo, rodapé nem margens */
+@media print {
+  .enc-modo-impressao, .enc-modo-impressao html { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .enc-modo-impressao .lateral, .enc-modo-impressao .lat-sombra, .enc-modo-impressao .topo, .enc-modo-impressao .assinatura,
+  .enc-modo-impressao .faixa-modo-local, .enc-modo-impressao #avisos, .enc-modo-impressao .offline, .enc-modo-impressao .nao-imprimir { display: none !important; }
+  .enc-modo-impressao .area, .enc-modo-impressao main, .enc-modo-impressao #tela { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .enc-folhas { display: block; gap: 0; padding: 0; background: none; }
+  .enc-folha, .enc-folha.retrato, .enc-folha.paisagem { max-width: none !important; aspect-ratio: auto !important;
+    margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+  .enc-folha:last-child { break-after: auto; page-break-after: auto; }
+  .enc-montagem { display: block !important; }
+  .enc-montagem .enc-folha:last-child { break-after: page; page-break-after: always; }
+  .enc-montagem:last-child .enc-folha:last-child { break-after: auto; page-break-after: auto; }
+}

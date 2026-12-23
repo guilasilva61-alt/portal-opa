@@ -1,0 +1,24 @@
+/* Fechamento do mês por seção */
+.fech-importar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.fech-cartao { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.fech-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+.fech-numeros > div { background: #fff; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; }
+.fech-numeros span { font-size: .85rem; color: #5b6470; }
+.fech-numeros b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.fech-numeros .destaque { border-color: var(--laranja); }
+.fech-numeros .alerta { border-color: var(--vermelho-txt); background: #fff5f6; }
+.fech-estreita { max-width: 640px; margin: 8px 0; }
+.fech-detalhes { margin: 10px 0; }
+.fech-avisos { background: var(--amarelo); color: var(--amarelo-txt); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.fech-avisos div + div { margin-top: 4px; }
+.fech-resumo tr.fech-fora td { color: #5b6470; background: #f7f8fa; }
+.fech-resumo tfoot td { font-weight: 600; background: #f7f8fa; }
+.fech-barra { position: sticky; top: 0; background: #fff; padding: 6px 0; z-index: 2; }
+.fech-regras { max-height: 70vh; overflow-y: auto; }
+.fech-regras .campo-curto[name=termos] { max-width: 320px; width: 320px; }
+.fech-matriz th a { color: inherit; }
+.fech-matriz td, .fech-matriz th { white-space: nowrap; }
+.fech-numeros small { color: #5b6470; margin-top: 2px; }
+.fech-conferir input.num { text-align: right; width: 140px; }
+.fech-neg { color: var(--vermelho-txt); font-weight: 600; }
+.fech-pos { color: #1f6f2b; font-weight: 600; }
